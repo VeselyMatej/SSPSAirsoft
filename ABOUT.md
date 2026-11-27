@@ -35,7 +35,7 @@ We are a group of SSPŠ students who started an airsoft club at our school in 20
 | Safety & education | Rules, protective gear, fair play. |
 | Tournaments & competitions | Representing SSPŠ. Status: planned (listed under „Co máme v plánu“ in the partner deck). [TODO: confirm whether any tournament was attended] |
 | Own CQB arena | See §3a. |
-| Raising awareness | Taking part in school events; building cooperation with other clubs/projects. |
+| Raising awareness | Taking part in school events (e.g. a shooting range at the school Halloween event, 27. 10. 2026); building cooperation with other clubs/projects. |
 
 ## 3a. CQB arena (from the partner deck, Nov 2026)
 
@@ -68,7 +68,9 @@ We are a group of SSPŠ students who started an airsoft club at our school in 20
 - Part of the school basement for the CQB arena, plus a club office
 - Logo (shield with a soldier and a gold battlement crown) and visual identity (see DESIGN.md)
 - A partner presentation for meetings with companies
-- Photos from: [TODO: which trainings/events]
+- Photos from two events:
+  - **27. 10. 2026 – Střelnice na halloweenské akci (SSPŠ, school gym):** at the school's Halloween event the club ran a shooting range where interested visitors could try the gear and replicas in a controlled space. Photos: T_Explain1, T_Explain2, T_Aim, Shot_Timer, M_Aim, M_Like, P_Paper.
+  - **23. 10. 2026 – První uzavřená schůzka klubu v našem areálu (the basement area the school gave the club):** first closed members' meeting in the future arena. Photos: 4_Breach, 2v2, Team_All.
 - Social media: a Discord server exists (founding deck). [TODO: Instagram @… / TikTok @… / Discord invite link]
 - Club gear: [TODO: e.g. none yet, members use their own gear / some shared gear]
 

@@ -23,6 +23,7 @@
   /* overlays */
   --overlay-photo: linear-gradient(180deg, rgba(17, 17, 17, .2) 0%, rgba(17, 17, 17, .85) 100%);
   --header-bg:     rgba(17, 17, 17, .9);
+  --lightbox-bg:   rgba(17, 17, 17, .96);
 
   /* fonts */
   --font-display: "Oswald", "Arial Narrow", system-ui, sans-serif;

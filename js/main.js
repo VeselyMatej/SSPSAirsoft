@@ -82,6 +82,81 @@
     });
   }
 
+  /* ---------- Gallery lightbox ----------
+     Each .gallery__link points to the full-size JPG, so without JS (or without
+     <dialog> support) the link simply opens the photo. */
+  var lightbox = document.getElementById("lightbox");
+  var galleryLinks = Array.prototype.slice.call(document.querySelectorAll(".gallery__link"));
+
+  if (lightbox && galleryLinks.length && typeof lightbox.showModal === "function") {
+    var lbSource = lightbox.querySelector("source");
+    var lbImg = lightbox.querySelector(".lightbox__img");
+    var lbText = lightbox.querySelector(".lightbox__text");
+    var lbCount = lightbox.querySelector(".lightbox__count");
+    var lbIndex = 0;
+    var lbOpener = null;
+
+    var showPhoto = function (i) {
+      lbIndex = (i + galleryLinks.length) % galleryLinks.length;
+      var link = galleryLinks[lbIndex];
+      var thumb = link.querySelector("img");
+      lbSource.srcset = link.getAttribute("data-webp");
+      lbSource.sizes = "100vw";
+      lbImg.removeAttribute("src");
+      lbImg.setAttribute("width", thumb.getAttribute("width"));
+      lbImg.setAttribute("height", thumb.getAttribute("height"));
+      lbImg.sizes = "100vw";
+      lbImg.srcset = link.getAttribute("data-jpg");
+      lbImg.src = link.getAttribute("href");
+      lbImg.alt = thumb.alt;
+      lbText.textContent = thumb.alt;
+      lbCount.textContent = (lbIndex + 1) + " / " + galleryLinks.length;
+    };
+
+    galleryLinks.forEach(function (link, i) {
+      link.addEventListener("click", function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        lbOpener = link;
+        showPhoto(i);
+        lightbox.showModal();
+        document.body.classList.add("is-locked");
+      });
+    });
+
+    lightbox.querySelector(".lightbox__btn--close").addEventListener("click", function () { lightbox.close(); });
+    lightbox.querySelector(".lightbox__btn--prev").addEventListener("click", function () { showPhoto(lbIndex - 1); });
+    lightbox.querySelector(".lightbox__btn--next").addEventListener("click", function () { showPhoto(lbIndex + 1); });
+
+    // Esc is handled by <dialog> itself and fires "close"
+    lightbox.addEventListener("close", function () {
+      document.body.classList.remove("is-locked");
+      if (lbOpener) lbOpener.focus();
+    });
+
+    lightbox.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); showPhoto(lbIndex - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); showPhoto(lbIndex + 1); }
+    });
+
+    // click on the dark area around the photo closes it
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    // swipe left / right on touch screens
+    var touchX = null;
+    lightbox.addEventListener("touchstart", function (e) {
+      touchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) showPhoto(dx < 0 ? lbIndex + 1 : lbIndex - 1);
+    }, { passive: true });
+  }
+
   /* ---------- Scroll reveal ---------- */
   var revealItems = document.querySelectorAll(".reveal");
 

@@ -243,7 +243,7 @@ All pages share the header, the footer and the section header pattern.
 
 ### `galerie.html` — Galerie / akce
 1. Page header: eyebrow `Galerie`, H1 `Z akcí`.
-2. Optional filter chips by year/type (`Vše`, `Tréninky`, `Hry`, `Turnaje`).
+2. Optional filter chips by year/type (`Vše`, `Tréninky`, `Hry`, `Turnaje`). Not built yet (2026-11-27): every current group is a training, so filters would have nothing to filter. Add them once there are games/tournaments.
 3. Groups by event: title, date, place, 1-line description, photo grid.
 
 ### `partneri.html` — Pro partnery

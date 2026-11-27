@@ -5,6 +5,55 @@ Each entry: date, what changed, and why when it isn't obvious.
 
 ---
 
+## 2026-11-27 – Gallery: real event names
+
+### Changed
+- `galerie.html` groups now have real names, dates and places (from the user):
+  - **Střelnice na halloweenské akci** · 27. 10. 2026 · SSPŠ. At the school Halloween event the club ran a shooting range where visitors could try gear and replicas in a controlled space. (Was „Trénink v tělocvičně“.)
+  - **První uzavřená schůzka klubu v našem areálu** · 23. 10. 2026 · Klubový areál v suterénu SSPŠ. (Was „Nácvik v CQB prostoru“.)
+- Dates use `<time datetime>`.
+- Alt texts corrected to match the facts:
+  - `trenink-mireni` („na klubové střelnici“ instead of „při tréninku“) on Home, O nás and Galerie
+  - `briefing` („během akce“)
+  - `breach` now says it's „náš areál ve školním suterénu“ (Galerie, Pro partnery). This confirms the photo in the partners page arena section really shows the arena.
+- `ABOUT.md` §6: which photos come from which event; §3 Halloween range as an example of school events.
+
+### Note
+- `trenink-mireni` (T_Aim) still illustrates „Pravidelné tréninky“ on O nás, though it comes from the Halloween range. Its alt text is now accurate. Swap the photo if a real training photo turns up.
+
+---
+
+## 2026-11-27 – Step 4: Galerie page + lightbox
+
+### Added
+- `galerie.html`: the full page, replacing the stub. Sections:
+  - page header, with the note that everyone pictured agreed to be published
+  - year section `2026/27` with two groups:
+    - **Trénink v tělocvičně** (7 photos)
+    - **Nácvik v CQB prostoru** (3 photos)
+  - each group shows a title, `[datum] · [místo]` and one line describing what the photos show
+- Lightbox in `js/main.js` on native `<dialog>`:
+  - Esc, ← →, close button, previous/next buttons, swipe on touch screens
+  - click outside the photo closes it; focus returns to the clicked photo
+  - caption = alt text + „3 / 10“ counter
+  - without JS each photo link just opens the full-size JPG
+- 3 new photos converted (WebP + JPG):
+  - `briefing` (P_Paper), 640/1280/1920
+  - `clen-v-telocvicne` (M_Like), 640/1280/1920
+  - `mireni-u-stolu` (M_Aim), 640/1134 only: the original is just 1134px wide
+- CSS: `.gallery`, `.gallery-group*`, `.lightbox*`; token `--lightbox-bg`.
+
+### Decisions
+- No EXIF data in the photos, so groups are by visible setting (gym / tiled CQB room). Event names, dates and places are placeholders.
+- Grid: 2 columns below 1024px, 4 on desktop. The landscape `breach` spans 2 columns: 3:2 on mobile, and on desktop it fills its row's height. The other tiles stay 4:5 (portrait photos, same as the homepage).
+- No filter chips (see DESIGN §7).
+- Lightbox navigation runs through all photos on the page, across groups.
+
+### Placeholders left
+`[datum]` and `[místo]` for both groups (4×). The group titles describe the setting only, so you may want real event names.
+
+---
+
 ## 2026-11-27 – Partner links: one purpose each
 
 Reworks the entry below. The homepage greeted visitors with three partner links at once (nav, header button, hero), and two more sat at the bottom.
