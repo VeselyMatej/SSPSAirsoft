@@ -18,22 +18,6 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  /* ---------- One primary button per screen ----------
-     The header CTA turns ghost while any other primary button in <main> is in view. */
-  var pagePrimaries = document.querySelectorAll("main .btn--primary");
-
-  if (header && pagePrimaries.length && "IntersectionObserver" in window) {
-    var visible = new Set();
-    var ctaObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      });
-      header.classList.toggle("is-cta-muted", visible.size > 0);
-    });
-    pagePrimaries.forEach(function (btn) { ctaObserver.observe(btn); });
-  }
-
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var menu = document.getElementById("mobile-menu");

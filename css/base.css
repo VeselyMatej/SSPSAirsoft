@@ -33,7 +33,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 /* Headings */
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 600;
   text-transform: uppercase;
@@ -44,7 +44,7 @@ h1, h2, h3 {
 
 h1 { font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: 700; }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+h3, h4 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 
 p { max-width: 65ch; text-wrap: pretty; }
 

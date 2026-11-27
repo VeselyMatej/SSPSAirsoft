@@ -179,7 +179,7 @@ Use it in front of every section eyebrow (gold), as a small favicon and as a div
 
 **Header / nav**
 - Sticky. Transparent over the hero, then `--bg` with 90% opacity, `backdrop-filter: blur(8px)` and a bottom border `--line` after scrolling.
-- Left: logo (40px tall) + `KLUB SSPŠ` in Oswald. Right: `Domů` · `O nás` · `Galerie` · `Pro partnery`, plus the primary button `Staňte se partnerem` on desktop.
+- Left: logo (40px tall) + `KLUB SSPŠ` in Oswald. Right: `Domů` · `O nás` · `Galerie` · `Pro partnery`. No CTA button in the header (removed 2026-11-27: it repeated the `Pro partnery` link).
 - Active link: gold 2px underline. Mobile: a hamburger opens a full-screen `--bg` overlay with large Oswald links.
 
 **Section header** (same on every section)
@@ -249,10 +249,11 @@ All pages share the header, the footer and the section header pattern.
 ### `partneri.html` — Pro partnery
 1. Page header: eyebrow `Spolupráce`, H1 `Pro partnery`.
 2. **Proč s námi**: 3 numbered points (01/02/03). Young active community · trustworthy background as an official school club · visibility from the very start.
-3. **Co nabízíme**: cards. *Sociální sítě a web* (logo on the website, mentions in posts) · *Viditelnost ve škole* (school events, open days).
-4. **S čím nám můžete pomoct**: *Finanční podpora* · *Vybavení a materiál* · *Slevy a zvýhodnění pro členy*.
-5. **Naši partneři**: logo grid (with placeholder tiles while it is empty).
-6. **Kontakt**: contact person, e-mail, phone, plus a button to download the partner presentation (PDF).
+3. **Naše CQB aréna** (added 2026-11-27): the basement arena, its facts and the 4 planned event types. No cost figures.
+4. **Co nabízíme**: cards. *Sociální sítě a web* · *Propagace v aréně* · *Prezentace produktů* · *Viditelnost ve škole*.
+5. **S čím nám můžete pomoct**: *Finanční podpora* · *Vybavení a materiál* · *Slevy a zvýhodnění pro členy*.
+6. **Naši partneři**: logo grid (with placeholder tiles while it is empty).
+7. **Kontakt**: contact person, e-mail, phone, plus a button to download the partner presentation (PDF).
 
 ---
 
@@ -305,4 +306,4 @@ All pages share the header, the footer and the section header pattern.
 ---
 
 ## 10. Open placeholders (fill in later)
-`[kontaktní e-mail]` · `[telefon]` · `[Instagram / TikTok účty]` · `[místo tréninků]` · `[partneři a jejich loga]` · `[URL / doména webu]`
+`[kontaktní osoba]` · `[partnerská prezentace PDF]` · `[Instagram / TikTok / Discord]` · `[místo tréninků]` · `[partneři a jejich loga]` · `[URL / doména webu]`

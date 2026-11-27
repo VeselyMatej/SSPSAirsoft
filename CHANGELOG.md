@@ -5,6 +5,82 @@ Each entry: date, what changed, and why when it isn't obvious.
 
 ---
 
+## 2026-11-27 – Partner links: one purpose each
+
+Reworks the entry below. The homepage greeted visitors with three partner links at once (nav, header button, hero), and two more sat at the bottom.
+
+### Removed
+- The „Staňte se partnerem“ button in the header and in the mobile menu, on all pages. It sat right next to the „Pro partnery“ nav link and went to the same place.
+- The header CTA muting logic in `js/main.js` and its CSS (`.site-header__cta`, `.is-cta-muted`, `.mobile-menu__cta`). With no header button, the hero and the CTA boxes are naturally the only primary button on screen.
+- The „Co nabízíme partnerům →“ link under the homepage partner box. It duplicated the box button.
+
+### Changed
+- The content buttons „Staňte se partnerem“ (homepage hero, homepage Partneři box, O nás box) go to `partneri.html` again, not `#kontakt`. A visitor should see the offer before being asked to get in touch.
+- The jump to `#kontakt` now exists only on the partners page itself (the „Kontakt“ button in its page header).
+- `DESIGN.md` §5: the header no longer has a CTA button.
+
+### Result
+Partner links per page:
+- Home: nav, hero button, partner box.
+- O nás: nav, closing box.
+- Galerie: nav only.
+- Pro partnery: Kontakt jump, contact buttons.
+
+---
+
+## 2026-11-27 – Partner CTA + partners page cleanup
+
+### Changed
+- Every „Staňte se partnerem“ button now goes to `partneri.html#kontakt`. This covers the header, the mobile menu, the homepage hero, the homepage partner box and the O nás CTA. Before, it did exactly what the „Pro partnery“ nav link does. Now the nav link is the pitch page and the button is the action.
+- `partneri.html`: removed the „Naši partneři“ placeholder tiles. They stay on the homepage only. Kontakt is now the raised (`--bg-raised`) section, so the light/dark rhythm still alternates.
+- Homepage Partneři section: added the text link „Co nabízíme partnerům →“ (`partneri.html`), since the buttons now skip the pitch page.
+- Removed the unused `.partner-grid--last`.
+
+---
+
+## 2026-11-27 – Step 3: Pro partnery page + facts from the Canva decks
+
+### Source
+Read the Canva decks „Airsoftový klub SSPŠ – partnerská prezentace“ (team airsoft and Bohemia airsoft versions) and the founding deck „Airsoft_Klub_SSPS“. New facts went into `ABOUT.md`.
+
+### Added
+- `partneri.html`: the full page, replacing the stub. Sections:
+  - page header
+  - Ve zkratce (46 členů · 6 + 1 organizátorů a zletilý garant · SSPŠ)
+  - Proč spolupracovat (01/02/03)
+  - Naše CQB aréna (facts + `4_Breach` photo) with 4 planned event types
+  - Co nabízíme (4 cards)
+  - S čím nám můžete pomoct (3 cards, gear list)
+  - Naši partneři (placeholder tiles)
+  - Kontakt (`#kontakt`)
+- On this page the header/mobile „Staňte se partnerem“ button jumps to `#kontakt` instead of reloading the page.
+- `.photo picture` now fills the frame (`height: 100%`). Landscape images left an empty strip below them in the 4:3 mobile crop.
+- New CSS: `.card-grid--3`, `.card__list`, `.photo--landscape` (3:2 at every width), `.subheading`, `.contact`, `.partner-grid--last`, footer contact links. `h4` now shares the `h3` style.
+- `ABOUT.md` §3a: the CQB arena.
+
+### Changed
+- Members 20+ → **46** (ABOUT, homepage stat).
+- Footer on all pages: real e-mail and phone (links) instead of `[kontaktní e-mail]`.
+- `o-nas.html`:
+  - story now says why the club started (from the founding deck)
+  - mentions the adult guarantor
+  - the age/consent rule now reads: minors only with a legal guardian's consent
+- `ABOUT.md`: guarantor, contacts, why the club exists, parental consent, Discord, partner offer/needs in detail.
+- `DESIGN.md` §7 (partner page now has the arena section) and §10 placeholders.
+
+### Decisions
+- **Guarantor:** reverses the 2026-11-13 decision. The adult guarantor is now mentioned as a trust point, never by name, and never as „pedagogický garant“.
+- **Contacts:** `airsoft.klub.ssps@gmail.com` and `+420 776 267 210` approved for the public site.
+- **Arena:** shown without the cost estimates (keep those for meetings).
+- The gear list says „repliky“, not „zbraně“ as in the deck (DESIGN §3 vocabulary).
+- `4_Breach` illustrates the arena section, but its alt text doesn't claim it is the school basement (not confirmed).
+- `M_Aim`, `M_Like`, `P_Paper` were looked at and not used here (no visible eye protection / posed shots). They're left for the gallery.
+
+### Placeholders left
+`[kontaktní osoba – přezdívka a role]`, `[partnerská prezentace PDF ke stažení]` (partneri), `[sociální sítě]` (all footers), plus the unchanged O nás/homepage ones: `[frekvence a místo tréninků]`, `[typická místa akcí]`, `[stav turnajů]`, 6× `[přezdívka]` / `[role]`, `[URL / doména webu]`.
+
+---
+
 ## 2026-11-14 – Step 2: O nás page
 
 ### Added
